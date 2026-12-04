@@ -8,6 +8,7 @@
 import type { LearnedPattern, NumericSelector } from '@/shared/types';
 import { isValidRegex } from '@/shared/learned-patterns-io';
 import type { DetectionResult } from './detection';
+import { readElementText } from './element-text';
 import {
   runDocumentTitleStrategy,
   runDomSelectorsStrategy,
@@ -138,9 +139,7 @@ function extractEpisodeFromUrl(): number | undefined {
 
 function readText(selector: string): string | undefined {
   try {
-    const el = document.querySelector<HTMLElement>(selector);
-    const text = el?.textContent?.trim();
-    return text || undefined;
+    return readElementText(document.querySelector(selector)) || undefined;
   } catch {
     return undefined;
   }

@@ -22,6 +22,7 @@ import type { StrategyResult } from '@/shared/messaging';
 import { sendMessage } from '@/shared/messaging';
 import { parseLearnedPatternsExport } from '@/shared/learned-patterns-io';
 import { runAllStrategies, deriveEpisodeUrlRegex } from './strategies';
+import { readElementText } from './element-text';
 
 const WIZARD_ID = 'actunime-config-wizard';
 const PICK_OVERLAY_ID = 'actunime-config-wizard-pick';
@@ -455,6 +456,18 @@ interface PickContext {
   onKey: (e: KeyboardEvent) => void;
   prevPointerEvents: string;
 }
+
+const PICK_PRESS_EVENTS = ['pointerdown', 'mousedown'] as const;
+
+function isInPickToolbar(target: EventTarget | null): boolean {
+  return target instanceof Element && !!target.closest(`#${PICK_OVERLAY_ID}-toolbar`);
+}
+
+function blockPagePress(e: Event): void {
+  if (isInPickToolbar(e.target)) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}
 let pickCtx: PickContext | null = null;
 
 function startPick(
@@ -522,7 +535,7 @@ function startPick(
   });
 
   const onMove = (e: MouseEvent) => {
-    const target = elementFromPointSkipOverlay(e.clientX, e.clientY);
+    const target = textElementFromPoint(e.clientX, e.clientY);
     if (!target) return;
     const rect = target.getBoundingClientRect();
     highlight.style.left = `${rect.left}px`;
@@ -532,13 +545,14 @@ function startPick(
   };
 
   const onClick = (e: MouseEvent) => {
+    if (isInPickToolbar(e.target)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     e.stopPropagation();
-    const target = elementFromPointSkipOverlay(e.clientX, e.clientY);
+    const target = textElementFromPoint(e.clientX, e.clientY);
     if (!target) return;
     const selector = generateSelector(target);
-    const fullText = target.textContent?.trim() ?? '';
+    const fullText = readElementText(target);
     const text = fullText.slice(0, 200);
 
     cleanupPick();
@@ -608,6 +622,7 @@ function startPick(
   document.addEventListener('mousemove', onMove, true);
   document.addEventListener('click', onClick, true);
   document.addEventListener('keydown', onKey, true);
+  for (const type of PICK_PRESS_EVENTS) document.addEventListener(type, blockPagePress, true);
 
   pickCtx = {
     field,
@@ -625,6 +640,7 @@ function cleanupPick() {
   document.removeEventListener('mousemove', pickCtx.onMove, true);
   document.removeEventListener('click', pickCtx.onClick, true);
   document.removeEventListener('keydown', pickCtx.onKey, true);
+  for (const type of PICK_PRESS_EVENTS) document.removeEventListener(type, blockPagePress, true);
   pickCtx.highlightEl.remove();
   pickCtx.toolbarEl.remove();
   pickCtx = null;
@@ -677,13 +693,14 @@ function startSimplePick(
   };
 
   const onClick = (e: MouseEvent) => {
+    if (isInPickToolbar(e.target)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     e.stopPropagation();
     const target = elementFromPointSkipOverlay(e.clientX, e.clientY);
     if (!target) return;
     const selector = generateSelector(target);
-    const text = (target.textContent?.trim() ?? '').slice(0, 200);
+    const text = readElementText(target).slice(0, 200);
     restore();
     onPicked(selector, text);
   };
@@ -698,6 +715,7 @@ function startSimplePick(
   document.addEventListener('mousemove', onMove, true);
   document.addEventListener('click', onClick, true);
   document.addEventListener('keydown', onKey, true);
+  for (const type of PICK_PRESS_EVENTS) document.addEventListener(type, blockPagePress, true);
 
   pickCtx = {
     field: 'title',
@@ -722,6 +740,45 @@ function elementFromPointSkipOverlay(x: number, y: number): HTMLElement | null {
   if (el.id === PICK_OVERLAY_ID || el.id === WIZARD_ID) return null;
   if (el instanceof HTMLElement) return el;
   return null;
+}
+
+function textElementFromPoint(x: number, y: number): HTMLElement | null {
+  const top = elementFromPointSkipOverlay(x, y);
+  if (!top || hasOwnText(top)) return top;
+  for (const layer of document.elementsFromPoint(x, y)) {
+    if (layer === document.body || layer === document.documentElement) break;
+    if (layer.id === PICK_OVERLAY_ID || isInPickToolbar(layer)) continue;
+    const found = smallestTextElementAt(layer, x, y);
+    if (found) return found;
+  }
+  return top;
+}
+
+function hasOwnText(el: Element): boolean {
+  if (el instanceof HTMLSelectElement) return true;
+  for (const node of el.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) return true;
+  }
+  return false;
+}
+
+function smallestTextElementAt(root: Element, x: number, y: number): HTMLElement | null {
+  let best: HTMLElement | null = null;
+  let bestArea = Infinity;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!(node instanceof HTMLElement) || !hasOwnText(node)) continue;
+    const rect = node.getBoundingClientRect();
+    if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) continue;
+    const style = getComputedStyle(node);
+    if (style.visibility === 'hidden' || style.display === 'none') continue;
+    const area = rect.width * rect.height;
+    if (area > 0 && area < bestArea) {
+      best = node;
+      bestArea = area;
+    }
+  }
+  return best;
 }
 
 /**
