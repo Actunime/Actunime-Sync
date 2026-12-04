@@ -222,7 +222,8 @@ function seasonMatchBoost(titles: string[], season: number): number {
     `\\b(?:season|saison|s)\\s*${season}\\b|\\b${season}(?:nd|rd|th|st)?\\s+season\\b|\\s${season}$`,
     'i',
   );
-  const hasAnySeasonHint = (t: string) => /\b(?:season|saison)\s*\d+\b|\bs\d+\b|\s\d+$/i.test(t);
+  const hasAnySeasonHint = (t: string) =>
+    /(?:\b(?:season|saison)\s*\d+\b)|(?:\bs\d+\b)|(?:\s\d+$)/i.test(t);
 
   if (season === 1) {
     return titles.some((t) => !hasAnySeasonHint(t)) ? SEASON_BOOST : 0;
