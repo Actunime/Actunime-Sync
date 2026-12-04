@@ -406,7 +406,7 @@ export function showConfirmationCard(opts: ConfirmationCardOptions): Promise<Con
       // (espace, w, …) au niveau document avant même que la frappe s'affiche.
       searchInput?.addEventListener('keydown', (e) => {
         e.stopPropagation();
-        if ((e as KeyboardEvent).key === 'Enter') runSearch();
+        if ((e as KeyboardEvent).key === 'Enter') void runSearch();
       });
       searchInput?.addEventListener('keyup', (e) => e.stopPropagation());
       searchInput?.addEventListener('keypress', (e) => e.stopPropagation());

@@ -207,7 +207,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   if (sender.id !== chrome.runtime.id) return false;
 
   if (message.type === 'DISCOVER_SERIES') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       if (!auth) {
         sendResponse({ state: 'error', error: 'Non connecté à Actunime' });
@@ -223,7 +223,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'PROGRESS_UPDATE') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       if (!auth) {
         sendResponse({ success: false, error: 'Non connecté à Actunime' });
@@ -239,7 +239,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'CONFIRM_TRACK') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       if (!auth) {
         sendResponse({ success: false, error: 'Non connecté à Actunime' });
@@ -255,7 +255,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'RESEARCH_QUERY') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       if (!auth) {
         const res: ResearchResultPayload = {
@@ -272,7 +272,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'SUGGEST_ALIAS') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       if (!auth) {
         const res: SuggestAliasResultPayload = {
@@ -315,7 +315,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'UNDO_LAST_PUSH') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       if (!auth) {
         sendResponse({ ok: false, error: 'Non connecté' });
@@ -329,7 +329,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
 
   if (message.type === 'MARK_AS_WATCHED_NOW') {
     // Relai vers le top frame qui a le `currentDetection` + audioObserver.
-    (async () => {
+    void (async () => {
       const tabId = sender.tab?.id ?? (await activeTabId());
       if (tabId === undefined) {
         sendResponse({ ok: false, error: 'Onglet introuvable' });
@@ -353,7 +353,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'QUERY_TAB_AUDIBLE') {
-    (async () => {
+    void (async () => {
       const tabId = sender.tab?.id;
       if (tabId === undefined) {
         sendResponse({ audible: false });
@@ -371,7 +371,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'CHECK_HOST_STATE') {
-    (async () => {
+    void (async () => {
       const host = message.payload.host;
       const activated = await storage.getActivatedHosts();
       sendResponse({
@@ -383,7 +383,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'ACTIVATE_HOST') {
-    (async () => {
+    void (async () => {
       const host = message.payload.host;
       let granted = false;
       try {
@@ -430,7 +430,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'DEACTIVATE_HOST') {
-    (async () => {
+    void (async () => {
       const host = message.payload.host;
       await unregisterContentScriptForHost(host);
       await storage.removeActivatedHost(host);
@@ -445,7 +445,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'LIST_ACTIVATED_HOSTS') {
-    (async () => {
+    void (async () => {
       const activated = await storage.getActivatedHosts();
       const hosts = Object.entries(activated).map(([host, v]) => ({
         host,
@@ -458,7 +458,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
 
   if (message.type === 'LAUNCH_CONFIG_WIZARD') {
     // Relai depuis le popup vers le content script du top frame de l'onglet actif.
-    (async () => {
+    void (async () => {
       const tabId = sender.tab?.id ?? (await activeTabId());
       if (tabId === undefined) {
         sendResponse({ ok: false, error: 'Onglet introuvable' });
@@ -492,7 +492,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'SAVE_LEARNED_PATTERN') {
-    (async () => {
+    void (async () => {
       try {
         await storage.setLearnedPattern(message.payload.pattern);
         sendResponse({ ok: true });
@@ -507,7 +507,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'REMOVE_LEARNED_PATTERN') {
-    (async () => {
+    void (async () => {
       try {
         await storage.removeLearnedPattern(message.payload.host);
         sendResponse({ ok: true });
@@ -522,7 +522,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'LIST_LEARNED_PATTERNS') {
-    (async () => {
+    void (async () => {
       const patterns = await storage.listLearnedPatterns();
       sendResponse({ patterns });
     })();
@@ -530,7 +530,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'GET_LEARNED_PATTERN') {
-    (async () => {
+    void (async () => {
       const pattern = await storage.getLearnedPattern(message.payload.host);
       sendResponse({ pattern });
     })();
@@ -538,7 +538,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'FORGET_MATCH') {
-    (async () => {
+    void (async () => {
       await storage.forgetMatch(message.payload.seriesKey);
       sendResponse({ ok: true });
     })();
@@ -546,7 +546,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'OPEN_CONTRIBUTION_TAB') {
-    (async () => {
+    void (async () => {
       try {
         const path =
           message.payload.kind === 'anime' ? '/contribute/anime/new' : '/contribute/manga/new';
@@ -571,7 +571,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'FETCH_IMAGE') {
-    (async () => {
+    void (async () => {
       try {
         const validation = validateImageUrl(message.payload.url);
         if (!validation.ok) {
@@ -609,7 +609,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   if (message.type === 'START_IMAGE_PICK') {
     // Relai du popup vers le top frame de l'onglet actif. Le content script
     // active un overlay qui highlight les <img> au survol.
-    (async () => {
+    void (async () => {
       const tabId = await activeTabId();
       if (tabId === undefined) {
         sendResponse({ ok: false, error: 'Onglet introuvable' });
@@ -629,7 +629,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'OPEN_CONTRIBUTION_FORM') {
-    (async () => {
+    void (async () => {
       try {
         await storage.setPendingContribution({
           kind: message.payload.kind,
@@ -672,7 +672,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'CONTRIBUTE_PROPOSE_MEDIA') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       if (!auth) {
         sendResponse({ ok: false, error: 'Non connecté à Actunime' });
@@ -706,7 +706,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'CHECK_API_HEALTH') {
-    (async () => {
+    void (async () => {
       const ok = await api.checkHealth();
       sendResponse({ ok });
     })();
@@ -716,7 +716,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   // Le popup se ferme dès que la fenêtre d'autorisation prend le focus : le flow
   // (et l'échange du code) doit donc vivre dans le service worker.
   if (message.type === 'START_AUTH') {
-    (async () => {
+    void (async () => {
       try {
         await launchAuthFlow();
         sendResponse({ ok: true });
@@ -728,7 +728,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'AUTH_PING') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       sendResponse({ authenticated: !!auth });
     })();
@@ -736,7 +736,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.type === 'MATCH_BY_DETECTION') {
-    (async () => {
+    void (async () => {
       const auth = await storage.getAuth();
       if (!auth) {
         const res: MatchResultPayload = {

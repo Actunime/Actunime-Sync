@@ -38,7 +38,7 @@ export function useMatchedMedia(detection: DetectionStatusPayload | null): UseMa
 
     let cancelled = false;
     setLoading(true);
-    (async () => {
+    void (async () => {
       try {
         const result = await sendMessage<MatchResultPayload>({
           type: 'MATCH_BY_DETECTION',
