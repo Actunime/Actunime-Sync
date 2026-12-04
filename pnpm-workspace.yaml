@@ -7,3 +7,11 @@ auditConfig:
     # braces (via semantic-release > micromatch) : aucune version corrigée publiée ;
     # outil de release en CI uniquement, absent de l'extension publiée.
     - GHSA-vfj7-8cjw-p6xm
+
+# S6 (2026-12-04) : un correctif publié se force par `overrides` plutôt que par une exception.
+overrides:
+  # cross-spawn de semantic-release > execa (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), corrigé en 7.1.0.
+  cross-spawn@>=7.0.0 <7.1.0: '>=7.1.0 <8'
+  # zod 3 (GHSA-mrhx-c7xc-m3w5), corrigé seulement en 4.6.6 : l'extension n'importe pas zod, et ceux
+  # qui le tirent (eslint-plugin-react-hooks, @hookform/resolvers) acceptent ^3.25.0 || ^4.0.0.
+  zod@<4.6.6: '>=4.6.7 <5'
