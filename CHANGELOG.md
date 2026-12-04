@@ -1,3 +1,18 @@
+# [1.0.0-beta.16](https://github.com/Actunime/Actunime-Sync/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ci:** pnpm/action-setup épinglé par SHA (v6.1.1), lockfile figé, droits d'écriture au niveau du job (SonarCloud) ([00cf93e](https://github.com/Actunime/Actunime-Sync/commit/00cf93e6ce45dffc4df20d2ea6ae7fa628f5458f))
+* **background:** précédence explicite dans la regex d'indice de saison (SonarCloud) ([a501d4d](https://github.com/Actunime/Actunime-Sync/commit/a501d4d019e7b611dab3e1f36964078bccd6ed47))
+* **background:** promesses ignorées marquées par void (SonarCloud) ([1033fbb](https://github.com/Actunime/Actunime-Sync/commit/1033fbbdc36c3c4f1ecfcf41a342ff8ac62e3994))
+* promesses, Number.parseInt/isNaN, replaceAll, fromCodePoint et libellés de formulaire signalés par SonarCloud ([4ea6c00](https://github.com/Actunime/Actunime-Sync/commit/4ea6c0049298b5cea11667f1350d94c165b09bd5))
+
+
+### Performance Improvements
+
+* regex sans retour arrière super-linéaire, comportement inchangé (SonarCloud) ([b842ab7](https://github.com/Actunime/Actunime-Sync/commit/b842ab74e40cbf4c43d9b47e72689798f976a6ad))
+
 # [1.0.0-beta.15](https://github.com/Actunime/Actunime-Sync/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2026-12-04)
 
 
