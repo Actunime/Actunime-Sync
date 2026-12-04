@@ -114,6 +114,16 @@ function evaluateCurrentPage() {
   // Si on change d'épisode/série, retire le badge de la précédente détection.
   if (!sameKey) removeWatchingBadge();
 
+  if (currentDetection && isEpisodeChangedInPage(currentDetection, detection)) {
+    console.info(
+      LOG,
+      `Épisode changé dans la page (${currentDetection.episode} → ${detection.episode})`,
+    );
+    pushPreviousIfEngaged(currentDetection);
+    cancelDiscovery();
+    discoveryFired = false;
+  }
+
   const prevTitle = currentDetection?.title;
   currentDetection = detection;
 
@@ -169,6 +179,19 @@ function evaluateCurrentPage() {
       // ignore
     }
   })();
+}
+
+function isEpisodeChangedInPage(prev: DetectionResult, next: DetectionResult): boolean {
+  if (prev.kind === 'manga' || next.kind === 'manga') return false;
+  if (prev.siteId !== next.siteId || prev.slug !== next.slug) return false;
+  if (prev.episode === undefined || next.episode === undefined) return false;
+  return prev.episode !== next.episode;
+}
+
+function pushPreviousIfEngaged(previous: DetectionResult) {
+  if (!audioObserver?.hasReachedEngagement()) return;
+  console.info(LOG, `Push de l'épisode ${previous.episode ?? '?'} quitté`);
+  void handleProgressPush(previous, 1);
 }
 
 /**
@@ -772,10 +795,7 @@ function observeNavigation() {
     if (location.href !== lastUrl) {
       lastUrl = location.href;
       navigationStartedAt = Date.now();
-      if (currentDetection && audioObserver?.hasReachedEngagement()) {
-        console.info(LOG, 'Push épisode précédent au changement de page');
-        void handleProgressPush(currentDetection, 1);
-      }
+      if (currentDetection) pushPreviousIfEngaged(currentDetection);
 
       audioObserver?.cleanup();
       audioObserver = null;
