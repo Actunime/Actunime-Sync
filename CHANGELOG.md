@@ -1,3 +1,12 @@
+# [1.0.0-beta.15](https://github.com/Actunime/Actunime-Sync/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2026-12-04)
+
+
+### Bug Fixes
+
+* **strategies:** lit l'épisode dans une liste déroulante « Épisode N » (B123) ([6941c94](https://github.com/Actunime/Actunime-Sync/commit/6941c942dc073ee1541b0965f1be3d8704982541))
+* **wizard:** pointe le titre sous un calque et l'option choisie d'une liste déroulante (B123) ([5b34610](https://github.com/Actunime/Actunime-Sync/commit/5b34610b9ebf9b775c1540dd91746ae8f8594ce4))
+* **content:** suit le changement d'épisode sans changement d'URL (B123) ([8b1dda7](https://github.com/Actunime/Actunime-Sync/commit/8b1dda7e0c40fb23c8b6f74485dcec715206193a))
+
 # [1.0.0-beta.14](https://github.com/Actunime/Actunime-Sync/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2026-12-04)
 
 
