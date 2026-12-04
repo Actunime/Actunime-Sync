@@ -10,6 +10,7 @@ import type { StrategyResult } from '@/shared/messaging';
 import { parseEpisodeSeasonFromTitle } from './og';
 import { extractFromText } from './title-parser';
 import { cleanScrapedTitle } from '../title-cleanup';
+import { readElementText } from '../element-text';
 
 const TITLE_SELECTORS = [
   'h1[itemprop="name"]',
@@ -74,6 +75,14 @@ export function runDomSelectorsStrategy(): StrategyResult {
     }
   }
 
+  if (episode === undefined) {
+    const fromSelect = readEpisodeFromSelect();
+    if (fromSelect) {
+      episode = fromSelect.episode;
+      episodeSource = fromSelect.source;
+    }
+  }
+
   // Si on a un titre mais pas d'épisode, tente un parse depuis le titre lui-même
   // puis nettoie le bruit (saison/épisode/langue/qualité).
   let season: number | undefined;
@@ -127,4 +136,15 @@ export function runDomSelectorsStrategy(): StrategyResult {
  */
 function stripSiteSuffix(raw: string): string {
   return raw.replace(/\s*[-|·•–—]\s*[A-Za-z0-9.][^-|·•–—]{0,30}\s*$/u, '').trim();
+}
+
+function readEpisodeFromSelect(): { episode: number; source: string } | undefined {
+  for (const select of document.querySelectorAll('select')) {
+    const m = /^(?:é|e)pisode\s*(\d{1,4})\b/i.exec(readElementText(select));
+    if (!m) continue;
+    const n = Number(m[1]);
+    if (n < 0 || n >= 9999) continue;
+    return { episode: n, source: select.id ? `select#${select.id}` : 'select (option choisie)' };
+  }
+  return undefined;
 }
