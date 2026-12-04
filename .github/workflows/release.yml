@@ -9,9 +9,7 @@ name: Release
 # Le workflow choisit BETA_* ou PROD_* selon la branche poussée.
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 on:
   push:
@@ -25,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       # Bloque dès qu'une vulnérabilité critique ou haute est connue ; les
       # exceptions sans correctif sont listées dans pnpm-workspace.yaml (S2).
       - name: Vulnérabilités critiques ou hautes
@@ -33,6 +31,10 @@ jobs:
   release:
     needs: security-audit
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
 
     steps:
       - name: Récupération du code
@@ -50,7 +52,7 @@ jobs:
           node-version: "22"
 
       - name: Installation de pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
         with:
           run_install: false
 
@@ -68,7 +70,7 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Installation des dépendances
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Calcul de la prochaine version
         # Lit le `nextRelease.version` que semantic-release calculerait. Doit
