@@ -549,7 +549,7 @@ async function handleIgnoreFromBadge(seriesKey: string) {
     payload: { action: 'ignore_series', seriesKey },
   });
   removeWatchingBadge();
-  showToast('Série ignorée. Vous pouvez la réactiver depuis les options.', 'info', 4000);
+  showToast('Série ignorée. Tu peux la réactiver depuis les options.', 'info', 4000);
 }
 
 async function handleDiscovery(detection: DetectionResult) {

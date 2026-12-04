@@ -295,7 +295,7 @@ export async function launchConfigWizard(opts: {
 
       shadow.querySelector('#wiz-pick-counter')?.addEventListener('click', () => {
         startSimplePick(
-          'Cliquez sur le compteur de page (ex. « 12 / 24 »).',
+          'Clique sur le compteur de page (ex. « 12 / 24 »).',
           host,
           (selector) => {
             state.mangaTracking = { mode: 'page-counter', selector };
@@ -307,7 +307,7 @@ export async function launchConfigWizard(opts: {
 
       shadow.querySelector('#wiz-pick-scroll-container')?.addEventListener('click', () => {
         startSimplePick(
-          'Cliquez sur la zone qui scrolle (le conteneur du lecteur).',
+          'Clique sur la zone qui scrolle (le conteneur du lecteur).',
           host,
           (selector) => {
             state.mangaTracking = { mode: 'scroll', threshold: 0.9, selector };
@@ -323,7 +323,7 @@ export async function launchConfigWizard(opts: {
 
       shadow.querySelector('#wiz-pick-next')?.addEventListener('click', () => {
         startSimplePick(
-          'Cliquez sur le bouton « chapitre suivant ».',
+          'Clique sur le bouton « chapitre suivant ».',
           host,
           (selector) => {
             state.mangaTracking = { mode: 'next-button', selector };
@@ -509,7 +509,7 @@ function startPick(
   `;
   toolbar.innerHTML = `
     <span style="font-size: 11px; padding: 2px 8px; background: oklch(66.906% 0.18376 248.826); color: #030a1d; border-radius: 4px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;">Sélection</span>
-    <span>Cliquez sur <strong style="color: oklch(66.906% 0.18376 248.826);">${fieldLabel}</strong> dans la page.</span>
+    <span>Clique sur <strong style="color: oklch(66.906% 0.18376 248.826);">${fieldLabel}</strong> dans la page.</span>
     <button id="wiz-pick-cancel" style="margin-left: 8px; padding: 4px 10px; background: rgba(255, 255, 255, 0.06); color: #fafafa; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px; font-size: 11px; cursor: pointer; font-family: ${FONT_STACK};">Annuler (Esc)</button>
   `;
   document.documentElement.appendChild(toolbar);

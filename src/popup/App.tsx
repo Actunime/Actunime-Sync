@@ -324,7 +324,7 @@ function ContributionSuccessCard({
   const itemWithLe = kind === 'manga' ? 'Le manga' : "L'anime";
   const message = joinedExisting
     ? `Un autre utilisateur avait déjà proposé ${itemWithCe} — tu rejoins sa proposition. ` +
-      `L'œuvre est maintenant dans ta liste, vous validerez ensemble.`
+      `L'œuvre est maintenant dans ta liste, tu valideras ensemble.`
     : `Ta proposition est envoyée. ${itemWithLe} est ajouté à ta liste en attendant la validation par l'équipe Actunime.`;
   return (
     <section className="rounded-md border border-success/40 bg-success/5 p-4 flex flex-col gap-3">

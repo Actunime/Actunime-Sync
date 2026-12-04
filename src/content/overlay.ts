@@ -3,7 +3,7 @@
  *
  *  - `showToast(message)` : notification simple, auto-dismiss court
  *  - `showConfirmationCard(...)` : carte interactive avec choix de candidats,
- *    recherche manuelle (« vous ne trouvez pas ? »), toggle rewatch, suggestion
+ *    recherche manuelle (« tu ne trouves pas ? »), toggle rewatch, suggestion
  *    d'alias post-confirmation. **Pas d'auto-dismiss.**
  */
 
@@ -964,7 +964,7 @@ export async function suggestAlias(
   });
 }
 
-// ─────────────────────── Badge persistant « Vous regardez … » ───────────────
+// ─────────────────────── Badge persistant « Tu regardes … » ───────────────
 
 export interface WatchingBadgeOptions {
   /** Type de média — adapte les libellés (épisode/chapitre, regardes/lis). */
@@ -1065,7 +1065,7 @@ export function showWatchingBadge(opts: WatchingBadgeOptions): void {
     ? `${numberWordCap} ${currentNumber}`
     : `Numéro ${isManga ? 'de chapitre' : "d'épisode"} non détecté`;
   const seasonHint = !isManga && opts.season ? ` (saison ${opts.season})` : '';
-  const labelHeader = isManga ? 'Vous lisez' : 'Vous regardez';
+  const labelHeader = isManga ? 'Tu lis' : 'Tu regardes';
   const markBtnLabel = isManga ? 'Marquer lu' : 'Marquer vu';
 
   const listProgressLabel = formatListProgress(opts.listProgress, currentNumber, opts.kind);
@@ -1078,7 +1078,7 @@ export function showWatchingBadge(opts: WatchingBadgeOptions): void {
     currentNumber === undefined
       ? `Le numéro n'a pas été détecté sur cette page. Clique « Modifier » pour reconfigurer la détection sur ce site.`
       : isAlreadyConsumed
-        ? `Vous avez déjà ${isManga ? 'lu' : 'vu'} ${ceNumberWord}. Cliquez « ${markBtnLabel} » pour ${isManga ? 'le relire' : 'le relire (rewatch)'}.`
+        ? `Tu as déjà ${isManga ? 'lu' : 'vu'} ${ceNumberWord}. Clique « ${markBtnLabel} » pour ${isManga ? 'le relire' : 'le relire (rewatch)'}.`
         : opts.mode === 'audio'
           ? `L'épisode que tu regardes sera mis à jour dans ta liste au changement d'épisode, ou immédiatement avec « ${markBtnLabel} ».`
           : `Clique « ${markBtnLabel} » pour mettre à jour ta liste avec ${ceNumberWord}.`;
