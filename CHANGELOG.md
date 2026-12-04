@@ -1,3 +1,16 @@
+# [1.0.0-beta.14](https://github.com/Actunime/Actunime-Sync/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2026-12-04)
+
+
+### Bug Fixes
+
+* **content:** textes de l'extension tutoyés, comme le site (B122) ([84899d5](https://github.com/Actunime/Actunime-Sync/commit/84899d507a9ee12f900a445c363f688657401ab7))
+* **deps:** zod 4.6.7 et cross-spawn 7.1 forcés, audit de sécurité vert (S6) ([084735f](https://github.com/Actunime/Actunime-Sync/commit/084735fb8e72dc5a245f81d77eda3f0a7c99dab5))
+
+
+### Features
+
+* **popup:** ajout rapide via POST /lists/quick-add, sans pochette ([b90c423](https://github.com/Actunime/Actunime-Sync/commit/b90c42345f4195616541eb8de3183270749f9d1c))
+
 # [1.0.0-beta.13](https://github.com/Actunime/Actunime-Sync/compare/v1.0.0-beta.12...v1.0.0-beta.13) (2026-10-18)
 
 
