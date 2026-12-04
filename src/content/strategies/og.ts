@@ -107,7 +107,7 @@ export function parseEpisodeSeasonFromTitle(raw: string): {
   // retirés) puis les séparateurs résiduels en bouts/queue.
   title = title
     .replace(/[([{]\s*[)\]}]/g, '')
-    .replace(/[\s\-|·•–—]+$/u, '')
+    .replace(/(?<![\s\-|·•–—])[\s\-|·•–—]+$/u, '')
     .replace(/^[\s\-|·•–—]+/u, '')
     .replace(/\s+/g, ' ')
     .trim();

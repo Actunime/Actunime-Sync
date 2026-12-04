@@ -145,9 +145,9 @@ function slugToTitle(slug: string, episode?: number): string | undefined {
     );
   }
   cleaned = cleaned
-    .replace(/-(?:episode|ep|épisode|chapter|chapitre|ch)[-.]?\d+.*$/i, '')
-    .replace(/-e\d+.*$/i, '')
-    .replace(/-s\d+.*$/i, '');
+    .replace(/-(?:episode|ep|épisode|chapter|chapitre|ch)[-.]?\d.*$/i, '')
+    .replace(/-e\d.*$/i, '')
+    .replace(/-s\d.*$/i, '');
   const out = cleaned
     .replace(/[-_]+/g, ' ')
     .replace(/\b\w/g, (c) => c.toUpperCase())

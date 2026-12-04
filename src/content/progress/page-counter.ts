@@ -7,7 +7,7 @@ export interface PageCounterObserver {
   cleanup: () => void;
 }
 
-const COUNTER_REGEX = /(\d+)\s*\/\s*(\d+)/;
+const COUNTER_REGEX = /(?<!\d)(\d+)\s*\/\s*(\d+)/;
 
 export function createPageCounterObserver(opts: PageCounterOptions): PageCounterObserver {
   let fired = false;

@@ -50,7 +50,7 @@ const SEO_PREFIXES =
  * doit être assez court (≤ 30 caractères) pour ne pas grignoter un vrai
  * fragment du titre.
  */
-const SITE_SUFFIX = /\s*[-|·•–—]\s*[A-Za-z0-9.][^-|·•–—]{0,30}\s*$/u;
+const SITE_SUFFIX = /(?<!\s)\s*[-|·•–—]\s*[A-Za-z0-9.][^-|·•–—]{0,30}\s*$/u;
 
 /**
  * Mots de bruit SEO que les sites collent en fin de titre (« X Manga »,
@@ -58,7 +58,7 @@ const SITE_SUFFIX = /\s*[-|·•–—]\s*[A-Za-z0-9.][^-|·•–—]{0,30}\s*$
  * de mots avant.
  */
 const TRAILING_NOISE =
-  /\s+(?:manga|manhwa|manhua|webtoon|webcomic|anime|comic|novel|online|free|read|gratuit|gratuitement)\s*[,.]?\s*$/i;
+  /(?<!\s)\s+(?:manga|manhwa|manhua|webtoon|webcomic|anime|comic|novel|online|free|read|gratuit|gratuitement)(?:\s*[,.])?\s*$/i;
 
 export function cleanScrapedTitle(raw: string): string {
   let t = raw.trim();
@@ -75,7 +75,7 @@ export function cleanScrapedTitle(raw: string): string {
   if (earliest > 0) {
     t = t.slice(0, earliest).trim();
     // Retire un éventuel séparateur résiduel en queue
-    t = t.replace(/[\s\-|·•–—:]+$/u, '').trim();
+    t = t.replace(/(?<![\s\-|·•–—:])[\s\-|·•–—:]+$/u, '').trim();
   }
 
   // Pass 2 — préfixes SEO
@@ -107,7 +107,7 @@ export function cleanScrapedTitle(raw: string): string {
   // derrière). Les passes précédentes ne le retirent que si du bruit connu ou
   // du texte suit le séparateur — ici rien ne suit, donc rien ne matchait.
   t = t
-    .replace(/[\s\-|·•–—:]+$/u, '')
+    .replace(/(?<![\s\-|·•–—:])[\s\-|·•–—:]+$/u, '')
     .replace(/^[\s\-|·•–—:]+/u, '')
     .trim();
 

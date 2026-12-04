@@ -196,7 +196,10 @@ function fuzzyTitleMatch(detected: string, candidate: string): boolean {
 
 function cleanTitle(title: string): string {
   return title
-    .replace(/\s*-?\s*(?:episode|ep|épisode|ep\.|chapter|chapitre|chap|ch|ch\.)\s*\d.*$/i, '')
+    .replace(
+      /(?<!\s)\s*(?:-\s*)?(?:episode|ep|épisode|ep\.|chapter|chapitre|chap|ch|ch\.)\s*\d.*$/i,
+      '',
+    )
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -171,7 +171,7 @@ const MAX_REGEX_LENGTH = 256;
  * Ni exhaustif ni une preuve d'innocuité (analyse NFA hors scope ici), mais
  * couvre les formes classiques qu'on trouverait dans un pattern partagé.
  */
-const REDOS_HEURISTIC = /\([^)]*[+*][^)]*\)\s*[+*{]|\([^)]*\|[^)]*\)\s*[+*{]/;
+const REDOS_HEURISTIC = /\([^()+*]*[+*][^)]*\)\s*[+*{]|\([^()|]*\|[^)]*\)\s*[+*{]/;
 
 export function isValidRegex(source: string): boolean {
   if (typeof source !== 'string') return false;

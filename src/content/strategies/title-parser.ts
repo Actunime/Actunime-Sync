@@ -59,7 +59,7 @@ const PATTERNS: Array<{ name: string; re: RegExp; map: (m: RegExpExecArray) => T
     },
     {
       name: 'sXXeYY',
-      re: /^(.+?)\s+s(\d{1,2})e(\d{1,4})\b/i,
+      re: /^(.*?\S)\s+s(\d{1,2})e(\d{1,4})\b/i,
       map: (m) => ({
         title: m[1].trim(),
         season: Number(m[2]),
