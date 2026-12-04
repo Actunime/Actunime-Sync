@@ -23,7 +23,7 @@ export function useAuth(): UseAuthResult {
   };
 
   useEffect(() => {
-    refresh();
+    void refresh();
     const unsubscribe = storage.onChanged('auth', (newValue) => {
       setAuth(newValue ?? null);
     });

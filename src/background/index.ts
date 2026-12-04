@@ -198,7 +198,7 @@ async function blobToDataUrl(blob: Blob): Promise<string> {
   const buffer = await blob.arrayBuffer();
   const bytes = new Uint8Array(buffer);
   let binary = '';
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  for (const byte of bytes) binary += String.fromCodePoint(byte);
   const base64 = btoa(binary);
   return `data:${blob.type || 'image/jpeg'};base64,${base64}`;
 }
@@ -585,7 +585,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
         }
         // Limite de taille (5 Mo) pour éviter de remplir la mémoire SW.
         const contentLength = res.headers.get('content-length');
-        if (contentLength && parseInt(contentLength, 10) > 5 * 1024 * 1024) {
+        if (contentLength && Number.parseInt(contentLength, 10) > 5 * 1024 * 1024) {
           sendResponse({ ok: false, error: 'Image trop lourde (> 5 Mo)' });
           return;
         }

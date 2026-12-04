@@ -5,7 +5,7 @@
  * suffisent : le pays est déduit du format côté API, l'équipe complète le reste.
  */
 
-import { useCallback, useState } from 'react';
+import { useCallback, useId, useState } from 'react';
 import {
   AnimeFormatSelection,
   AnimeListStatusArray,
@@ -35,6 +35,7 @@ export function ContributionForm({
   onSuccess,
 }: Readonly<ContributionFormProps>) {
   const [kind, setKind] = useState<'anime' | 'manga'>(detectedKind);
+  const fieldId = useId();
   const [title, setTitle] = useState(detectedTitle);
   const [format, setFormat] = useState<string>(detectedKind === 'manga' ? 'MANGA' : 'SERIE');
   const [listStatus, setListStatus] = useState<string>(
@@ -132,10 +133,11 @@ export function ContributionForm({
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-medium">
+        <label htmlFor={`${fieldId}-title`} className="text-xs font-medium">
           Titre <span className="text-destructive">*</span>
         </label>
         <input
+          id={`${fieldId}-title`}
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -146,8 +148,11 @@ export function ContributionForm({
 
       <div className="grid grid-cols-2 gap-2">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-medium">Format</label>
+          <label htmlFor={`${fieldId}-format`} className="text-xs font-medium">
+            Format
+          </label>
           <select
+            id={`${fieldId}-format`}
             value={format}
             onChange={(e) => setFormat(e.target.value)}
             disabled={submitting}
@@ -161,8 +166,11 @@ export function ContributionForm({
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-medium">Dans ta liste</label>
+          <label htmlFor={`${fieldId}-status`} className="text-xs font-medium">
+            Dans ta liste
+          </label>
           <select
+            id={`${fieldId}-status`}
             value={listStatus}
             onChange={(e) => setListStatus(e.target.value)}
             disabled={submitting}

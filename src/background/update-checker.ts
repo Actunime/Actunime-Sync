@@ -13,9 +13,9 @@ function compareVersions(a: string, b: string): number {
   const pa = a.replace(/^v/, '').split(/[.-]/);
   const pb = b.replace(/^v/, '').split(/[.-]/);
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const ai = parseInt(pa[i] ?? '0', 10);
-    const bi = parseInt(pb[i] ?? '0', 10);
-    if (!isNaN(ai) && !isNaN(bi)) {
+    const ai = Number.parseInt(pa[i] ?? '0', 10);
+    const bi = Number.parseInt(pb[i] ?? '0', 10);
+    if (!Number.isNaN(ai) && !Number.isNaN(bi)) {
       if (ai !== bi) return ai - bi;
     } else {
       const cmp = (pa[i] ?? '').localeCompare(pb[i] ?? '');
@@ -62,7 +62,7 @@ export async function checkForUpdate(): Promise<void> {
 }
 
 export function setupUpdateChecker(): void {
-  chrome.alarms.create(UPDATE_ALARM, {
+  void chrome.alarms.create(UPDATE_ALARM, {
     periodInMinutes: CHECK_PERIOD_MINUTES,
     delayInMinutes: 1,
   });

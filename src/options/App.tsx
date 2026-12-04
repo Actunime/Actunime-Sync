@@ -228,7 +228,7 @@ function ImportLearnedPatterns({
   );
 
   const handlePaste = useCallback(
-    async (text: string) => {
+    (text: string) => {
       setError(null);
       setSuccess(null);
       setPreview(null);
@@ -310,7 +310,7 @@ function ImportLearnedPatterns({
           onClick={async () => {
             try {
               const text = await navigator.clipboard.readText();
-              await handlePaste(text);
+              handlePaste(text);
             } catch {
               setError('Impossible de lire le presse-papier.');
             }

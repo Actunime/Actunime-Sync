@@ -43,7 +43,7 @@ export function useCurrentDetection(): UseCurrentDetectionResult {
   };
 
   useEffect(() => {
-    refresh();
+    void refresh();
     const id = setInterval(refresh, 2000);
     return () => clearInterval(id);
   }, []);
