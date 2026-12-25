@@ -1,3 +1,10 @@
+# [1.0.0-beta.17](https://github.com/Actunime/Actunime-Sync/compare/v1.0.0-beta.16...v1.0.0-beta.17) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** correctif domutils et mises à jour mineures ([ca70ce2](https://github.com/Actunime/Actunime-Sync/commit/ca70ce2c61af49fc501766c7649c6a42dbe0ef49))
+
 # [1.0.0-beta.16](https://github.com/Actunime/Actunime-Sync/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2026-12-04)
 
 
